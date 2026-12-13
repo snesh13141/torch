@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<body style="background:#000;color:#fff;font-family:sans-serif;text-align:center;padding-top:20%">
+<p id="status">Loading Torch...</p>
+<script>
+fetch('game.bin')
+.then(r => r.arrayBuffer())
+.then(buf => {
+const blob = new Blob([buf], { type: 'text/html;charset=windows-1252' });
+location.replace(URL.createObjectURL(blob));
+})
+.catch(e => document.getElementById('status').textContent = 'Error: ' + e);
+</script>
+</body>
+</html>
